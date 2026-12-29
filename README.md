@@ -3,6 +3,8 @@
 Pixie Hollow esintili, pastel tonlu bir 3D peri köyü kurma oyunu.
 Godot 4.7 ve GDScript ile yapıldı.
 
+📽️ **Sunum:** [sunum/Peri_Koyu_Oyun_Sunumu.pdf](sunum/Peri_Koyu_Oyun_Sunumu.pdf)
+
 ## Çalıştırma
 1. Godot 4.7'yi aç → **Import** → bu klasördeki `project.godot` dosyasını seç.
 2. **F5** ile oyunu başlat (ana sahne: `scenes/main.tscn`).
