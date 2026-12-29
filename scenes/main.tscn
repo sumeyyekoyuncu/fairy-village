@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/environment.tscn" id="1_env"]
+[ext_resource type="PackedScene" path="res://scenes/world/terrain.tscn" id="2_terrain"]
+[ext_resource type="PackedScene" path="res://scenes/player/fairy.tscn" id="3_fairy"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/build_menu.tscn" id="5_menu"]
+[ext_resource type="Script" path="res://scripts/dust_spawner.gd" id="6_dust"]
+[ext_resource type="Script" path="res://scripts/building_placer.gd" id="7_placer"]
+[ext_resource type="Script" path="res://scripts/world_decor.gd" id="8_decor"]
+[ext_resource type="Script" path="res://scripts/villager_manager.gd" id="9_villagers"]
+[ext_resource type="PackedScene" path="res://scenes/npc/villager.tscn" id="10_villager"]
+[ext_resource type="PackedScene" path="res://scenes/ui/talent_picker.tscn" id="11_talents"]
+[ext_resource type="Script" path="res://scripts/weather.gd" id="12_weather"]
+[ext_resource type="Script" path="res://scripts/village_mood.gd" id="13_mood"]
+[ext_resource type="Script" path="res://scripts/ring_race.gd" id="14_race"]
+[ext_resource type="Script" path="res://scripts/watering_game.gd" id="15_watering"]
+[ext_resource type="Script" path="res://scenes/world/regions/waterfall.gd" id="16_waterfall"]
+[ext_resource type="Script" path="res://scenes/world/regions/forest.gd" id="17_forest"]
+[ext_resource type="Script" path="res://scenes/world/regions/crystal_cave.gd" id="18_cave"]
+[ext_resource type="Script" path="res://scripts/region_tracker.gd" id="19_regions"]
+[ext_resource type="Script" path="res://scenes/ui/character_creator.gd" id="20_creator"]
+
+[node name="Main" type="Node3D"]
+
+[node name="Environment" parent="." instance=ExtResource("1_env")]
+
+[node name="Terrain" parent="." instance=ExtResource("2_terrain")]
+
+[node name="Regions" type="Node3D" parent="."]
+script = ExtResource("19_regions")
+
+[node name="Waterfall" type="Node3D" parent="Regions"]
+script = ExtResource("16_waterfall")
+
+[node name="Forest" type="Node3D" parent="Regions"]
+script = ExtResource("17_forest")
+
+[node name="CrystalCave" type="Node3D" parent="Regions"]
+script = ExtResource("18_cave")
+
+[node name="Decor" type="Node3D" parent="."]
+script = ExtResource("8_decor")
+
+[node name="Fairy" parent="." instance=ExtResource("3_fairy")]
+position = Vector3(0, 1.5, 8)
+
+[node name="VillageMood" type="Node" parent="."]
+script = ExtResource("13_mood")
+
+[node name="RingRace" type="Node3D" parent="."]
+script = ExtResource("14_race")
+
+[node name="WateringGame" type="CanvasLayer" parent="."]
+script = ExtResource("15_watering")
+
+[node name="Weather" type="Node3D" parent="."]
+script = ExtResource("12_weather")
+
+[node name="PixieDust" type="Node3D" parent="."]
+script = ExtResource("6_dust")
+
+[node name="Villagers" type="Node3D" parent="."]
+script = ExtResource("9_villagers")
+
+[node name="Lila" parent="Villagers" instance=ExtResource("10_villager")]
+position = Vector3(3.5, 1.1, -7)
+villager_name = "Bilge Peri Lila"
+is_guide = true
+dress_color = Color(0.78, 0.6, 1, 1)
+hair_color = Color(0.97, 0.94, 1, 1)
+wing_color = Color(1.25, 1.1, 1.35, 0.5)
+wander_radius = 1.2
+greet_distance = 4.5
+greet_cooldown = 8.0
+
+[node name="HUD" parent="." instance=ExtResource("4_hud")]
+
+[node name="BuildMenu" parent="." instance=ExtResource("5_menu")]
+
+[node name="CharacterCreator" type="CanvasLayer" parent="."]
+script = ExtResource("20_creator")
+
+[node name="TalentPicker" parent="." instance=ExtResource("11_talents")]
+
+[node name="BuildingPlacer" type="Node3D" parent="."]
+script = ExtResource("7_placer")
+player_path = NodePath("../Fairy")
+build_menu_path = NodePath("../BuildMenu")

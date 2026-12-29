@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/talent_picker.gd" id="1_picker"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_panel"]
+content_margin_left = 30.0
+content_margin_top = 24.0
+content_margin_right = 30.0
+content_margin_bottom = 28.0
+bg_color = Color(0.95, 0.6, 0.8, 0.92)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+
+[node name="TalentPicker" type="CanvasLayer"]
+layer = 3
+script = ExtResource("1_picker")
+
+[node name="Root" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Dim" type="ColorRect" parent="Root"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(1, 0.85, 0.93, 0.45)
+
+[node name="Center" type="CenterContainer" parent="Root"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Root/Center"]
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="VBox" type="VBoxContainer" parent="Root/Center/Panel"]
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Root/Center/Panel/VBox"]
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.75, 0.3, 0.55, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 34
+text = "Hangi peri yeteneğine sahipsin?"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Root/Center/Panel/VBox"]
+theme_override_colors/font_color = Color(1, 1, 1, 0.95)
+theme_override_colors/font_outline_color = Color(0.75, 0.3, 0.55, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+text = "Her perinin özel bir yeteneği vardır. Seninki oyununu değiştirecek."
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Root/Center/Panel/VBox"]
+custom_minimum_size = Vector2(0, 8)
+
+[node name="Cards" type="HBoxContainer" parent="Root/Center/Panel/VBox"]
+unique_name_in_owner = true
+theme_override_constants/separation = 16

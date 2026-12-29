@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/npc/villager.gd" id="1_villager"]
+[ext_resource type="PackedScene" path="res://scenes/player/fairy_model.tscn" id="2_model"]
+
+[node name="Villager" type="Node3D"]
+script = ExtResource("1_villager")
+
+[node name="Visual" parent="." instance=ExtResource("2_model")]
+
+[node name="NameLabel" type="Label3D" parent="."]
+position = Vector3(0, 0.95, 0)
+pixel_size = 0.0055
+billboard = 1
+no_depth_test = true
+modulate = Color(0.6, 0.2, 0.48, 1)
+outline_modulate = Color(1, 1, 1, 1)
+text = "Peri"
+font_size = 36
+outline_size = 12
+vertical_alignment = 2
+
+[node name="Indicator" type="Label3D" parent="."]
+visible = false
+position = Vector3(0, 1.65, 0)
+pixel_size = 0.006
+billboard = 1
+no_depth_test = true
+modulate = Color(0.95, 0.35, 0.6, 1)
+outline_modulate = Color(1, 1, 1, 1)
+text = "!"
+font_size = 96
+outline_size = 24
+
+[node name="Bubble" type="Label3D" parent="."]
+position = Vector3(0, 1.45, 0)
+pixel_size = 0.005
+billboard = 1
+no_depth_test = true
+render_priority = 1
+modulate = Color(0.6, 0.2, 0.48, 1)
+outline_modulate = Color(1, 1, 1, 1)
+text = "Merhaba!"
+font_size = 44
+outline_size = 18
+vertical_alignment = 2
+autowrap_mode = 3
+width = 800.0

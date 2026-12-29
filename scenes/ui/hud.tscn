@@ -1,0 +1,320 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/hud.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_panel"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.95, 0.55, 0.75, 0.75)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 0.9)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_dialogue"]
+content_margin_left = 26.0
+content_margin_top = 14.0
+content_margin_right = 26.0
+content_margin_bottom = 16.0
+bg_color = Color(1, 0.96, 0.98, 0.94)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.95, 0.55, 0.75, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_bar_bg"]
+bg_color = Color(1, 1, 1, 0.35)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_bar_fill"]
+bg_color = Color(1, 0.92, 0.55, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="DustPanel" type="PanelContainer" parent="."]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 240.0
+offset_bottom = 70.0
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="DustLabel" type="Label" parent="DustPanel"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.7, 0.3, 0.55, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "Işık Tozu: 0"
+
+[node name="ClockPanel" type="PanelContainer" parent="."]
+offset_left = 20.0
+offset_top = 78.0
+offset_right = 240.0
+offset_bottom = 114.0
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="ClockLabel" type="Label" parent="ClockPanel"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.7, 0.3, 0.55, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 17
+text = "☀  1. gün · 09:00"
+
+[node name="MoodPanel" type="PanelContainer" parent="."]
+offset_left = 20.0
+offset_top = 122.0
+offset_right = 240.0
+offset_bottom = 180.0
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="VBox" type="VBoxContainer" parent="MoodPanel"]
+theme_override_constants/separation = 4
+
+[node name="MoodLabel" type="Label" parent="MoodPanel/VBox"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.7, 0.3, 0.55, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 17
+text = "♥  Köy: Sakin"
+
+[node name="MoodBar" type="ProgressBar" parent="MoodPanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 10)
+theme_override_styles/background = SubResource("StyleBox_bar_bg")
+theme_override_styles/fill = SubResource("StyleBox_bar_fill")
+max_value = 1.0
+step = 0.001
+show_percentage = false
+
+[node name="TalentPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+offset_left = 20.0
+offset_top = 188.0
+offset_right = 240.0
+offset_bottom = 246.0
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="VBox" type="VBoxContainer" parent="TalentPanel"]
+theme_override_constants/separation = 4
+
+[node name="TalentLabel" type="Label" parent="TalentPanel/VBox"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.7, 0.3, 0.55, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 17
+text = "✦  Işık Perisi · Sv. 1"
+
+[node name="TalentBar" type="ProgressBar" parent="TalentPanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 10)
+theme_override_styles/background = SubResource("StyleBox_bar_bg")
+theme_override_styles/fill = SubResource("StyleBox_bar_fill")
+max_value = 1.0
+step = 0.001
+show_percentage = false
+
+[node name="StatusLabel" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+anchor_right = 1.0
+offset_top = 140.0
+offset_bottom = 184.0
+theme_override_colors/font_color = Color(1, 0.95, 0.6, 1)
+theme_override_colors/font_outline_color = Color(0.75, 0.35, 0.6, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 30
+text = "Halka 0 / 12"
+horizontal_alignment = 1
+
+[node name="QuestPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -380.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 120.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="VBox" type="VBoxContainer" parent="QuestPanel"]
+theme_override_constants/separation = 2
+
+[node name="QuestHeader" type="Label" parent="QuestPanel/VBox"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(1, 0.95, 0.75, 1)
+theme_override_colors/font_outline_color = Color(0.7, 0.3, 0.55, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "Görev"
+
+[node name="QuestTitle" type="Label" parent="QuestPanel/VBox"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.7, 0.3, 0.55, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "5 ışık tozu topla"
+autowrap_mode = 3
+
+[node name="QuestProgress" type="Label" parent="QuestPanel/VBox"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(1, 1, 1, 0.9)
+theme_override_colors/font_outline_color = Color(0.7, 0.3, 0.55, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "0 / 5"
+
+[node name="DialogueBox" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -250.0
+offset_right = 400.0
+offset_bottom = -104.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBox_dialogue")
+
+[node name="VBox" type="VBoxContainer" parent="DialogueBox"]
+theme_override_constants/separation = 4
+
+[node name="Speaker" type="Label" parent="DialogueBox/VBox"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.9, 0.4, 0.65, 1)
+theme_override_font_sizes/font_size = 20
+text = "Bilge Peri Lila"
+
+[node name="DialogueText" type="Label" parent="DialogueBox/VBox"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.45, 0.2, 0.4, 1)
+theme_override_font_sizes/font_size = 20
+text = "Merhaba!"
+autowrap_mode = 3
+
+[node name="PromptLabel" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -96.0
+offset_bottom = -60.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.85, 0.4, 0.65, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 24
+text = "E: konuş"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="."]
+unique_name_in_owner = true
+anchor_right = 1.0
+offset_top = 90.0
+offset_bottom = 130.0
+theme_override_colors/font_color = Color(1, 0.97, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.75, 0.35, 0.6, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+
+[node name="Hints" type="Label" parent="."]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -46.0
+offset_right = -20.0
+offset_bottom = -16.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.85)
+theme_override_colors/font_outline_color = Color(0.7, 0.3, 0.55, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "WASD: hareket  ·  Fare: kamera  ·  Space / Ctrl: yüksel / alçal  ·  B: inşa menüsü  ·  Esc: fareyi bırak"
+
+[node name="WelcomeTitle" type="Label" parent="."]
+unique_name_in_owner = true
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -150.0
+offset_bottom = -60.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.9, 0.45, 0.7, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 56
+text = "Peri Köyüne Hoş Geldin!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WelcomeSubtitle" type="Label" parent="WelcomeTitle"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.9, 0.45, 0.7, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+text = "Parıldayan ışık tozlarını topla ve kendi köyünü kur"
+horizontal_alignment = 1
+
+[node name="RegionTitle" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+anchor_right = 1.0
+offset_top = 190.0
+offset_bottom = 260.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.9, 0.45, 0.7, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 48
+text = "Şelale Vadisi"
+horizontal_alignment = 1
+
+[node name="RegionSubtitle" type="Label" parent="RegionTitle"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(1, 0.95, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0.9, 0.45, 0.7, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "Yeni bölge keşfedildi!"
+horizontal_alignment = 1
+
+[node name="Fade" type="ColorRect" parent="."]
+unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0.94, 0.97, 1)
